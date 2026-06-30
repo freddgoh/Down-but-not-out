@@ -1,0 +1,6 @@
+{
+  "name": "KEJU",
+  "description": "Connecting helpers to those who need a helping hand directly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
