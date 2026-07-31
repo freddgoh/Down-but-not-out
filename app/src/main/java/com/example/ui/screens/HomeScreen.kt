@@ -546,6 +546,14 @@ fun WorkerCard(
                                 )
                             }
                         }
+                        if (worker.username.isNotEmpty()) {
+                            Text(
+                                text = "@${worker.username}",
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.secondary
+                            )
+                        }
                         Text(
                             text = worker.category,
                             style = MaterialTheme.typography.bodySmall,

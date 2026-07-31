@@ -48,32 +48,32 @@ fun LandingScreen(
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(24.dp)
+        verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        Spacer(modifier = Modifier.height(16.dp))
-
+        Spacer(modifier = Modifier.height(12.dp))
+ 
         // Hero Header Section
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.fillMaxWidth()
         ) {
             KejuLogo(
-                logoSize = 150.dp
+                logoSize = 135.dp
             )
-
-            Spacer(modifier = Modifier.height(20.dp))
-
+ 
+            Spacer(modifier = Modifier.height(16.dp))
+ 
             Text(
-                text = "Connecting gig workers directly to those who need a helping hand. Whether you are moonlighting or a side hustler, your skills and your time can bring a relief to someone who is in need.",
-                style = MaterialTheme.typography.bodyLarge,
+                text = "A platform for gig working. Connecting and empowering social workforce.",
+                style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 12.dp)
+                modifier = Modifier.padding(horizontal = 8.dp)
             )
         }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
+ 
+        Spacer(modifier = Modifier.height(8.dp))
+ 
         // Choice 1: Helper Card
         Card(
             modifier = Modifier
@@ -87,7 +87,7 @@ fun LandingScreen(
                     }
                 }
                 .testTag("landing_helper_card"),
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
             ),
@@ -101,12 +101,12 @@ fun LandingScreen(
             )
         ) {
             Column(
-                modifier = Modifier.padding(20.dp),
+                modifier = Modifier.padding(18.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Box(
                     modifier = Modifier
-                        .size(60.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.primary),
                     contentAlignment = Alignment.Center
@@ -115,31 +115,31 @@ fun LandingScreen(
                         imageVector = Icons.Default.Handyman,
                         contentDescription = "Helper Mode",
                         tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(32.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                 }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
+ 
+                Spacer(modifier = Modifier.height(10.dp))
+ 
                 Text(
                     text = "I am a Helper",
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
+ 
+                Spacer(modifier = Modifier.height(6.dp))
+ 
                 Text(
                     text = "Register as a potential gig worker with your specific skills and location. Advertise yourself to start earning today.",
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 8.dp)
+                    modifier = Modifier.padding(horizontal = 4.dp)
                 )
-
-                Spacer(modifier = Modifier.height(20.dp))
-
+ 
+                Spacer(modifier = Modifier.height(16.dp))
+ 
                 Button(
                     onClick = {
                         viewModel.updateWorkerMode(true)
@@ -157,9 +157,10 @@ fun LandingScreen(
                 ) {
                     Text(
                         text = if (isRegistered) "Go to Partner Dashboard" else "Register as a Helper",
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.labelLarge
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Icon(
                         imageVector = Icons.Default.ArrowForward,
                         contentDescription = "Proceed",
@@ -168,7 +169,7 @@ fun LandingScreen(
                 }
             }
         }
-
+ 
         // Choice 2: Hirer Card
         Card(
             modifier = Modifier
@@ -178,7 +179,7 @@ fun LandingScreen(
                     onNavigateToHirerMenu()
                 }
                 .testTag("landing_hirer_card"),
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.4f)
             ),
@@ -192,12 +193,12 @@ fun LandingScreen(
             )
         ) {
             Column(
-                modifier = Modifier.padding(20.dp),
+                modifier = Modifier.padding(18.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Box(
                     modifier = Modifier
-                        .size(60.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.secondary),
                     contentAlignment = Alignment.Center
@@ -206,31 +207,31 @@ fun LandingScreen(
                         imageVector = Icons.Default.Search,
                         contentDescription = "Hirer Mode",
                         tint = MaterialTheme.colorScheme.onSecondary,
-                        modifier = Modifier.size(32.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                 }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
+ 
+                Spacer(modifier = Modifier.height(10.dp))
+ 
                 Text(
                     text = "I Need Help",
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
+ 
+                Spacer(modifier = Modifier.height(6.dp))
+ 
                 Text(
                     text = "Locate local help directly. Browse service categories, and deal directly to find out if the helping hand fits your requirements.",
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 8.dp)
+                    modifier = Modifier.padding(horizontal = 4.dp)
                 )
-
-                Spacer(modifier = Modifier.height(20.dp))
-
+ 
+                Spacer(modifier = Modifier.height(16.dp))
+ 
                 Button(
                     onClick = {
                         viewModel.updateWorkerMode(false)
@@ -244,9 +245,10 @@ fun LandingScreen(
                 ) {
                     Text(
                         text = "Find Help & Services",
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.labelLarge
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Icon(
                         imageVector = Icons.Default.ArrowForward,
                         contentDescription = "Proceed",
@@ -256,6 +258,6 @@ fun LandingScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }

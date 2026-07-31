@@ -22,7 +22,8 @@ data class WorkerProfile(
     val ratingCount: Int = 0,
     val skillLevel: String = "Basic",
     val nationality: String = "Malaysian",
-    val state: String = ""
+    val state: String = "",
+    val username: String = ""
 ) {
     val averageRating: Float
         get() = if (ratingCount > 0) ratingSum / ratingCount else 0f

@@ -72,10 +72,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     var activeClientName by mutableStateOf("Thomas Miller")
         private set
 
+    var activeClientUsername by mutableStateOf("thomas_miller")
+        private set
+
+    var activeClientPhone by mutableStateOf("+60 12-345 6789")
+        private set
+
+    var isClientRegistered by mutableStateOf(false)
+        private set
+
     fun updateClientName(name: String) {
         if (name.isNotBlank()) {
             activeClientName = name
         }
+    }
+
+    fun registerClient(name: String, username: String, phone: String) {
+        activeClientName = name
+        activeClientUsername = username
+        activeClientPhone = phone
+        isClientRegistered = true
     }
 
     // Logged in worker profile (if any)
@@ -314,6 +330,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     // Registration Temp State
     var regName by mutableStateOf("")
+    var regUsername by mutableStateOf("")
     var regPhone by mutableStateOf("")
     var regCategory by mutableStateOf("Babysitting")
     var regSkillLevel by mutableStateOf("Basic")
@@ -354,7 +371,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 ratingCount = 0,
                 skillLevel = regSkillLevel,
                 nationality = regNationality,
-                state = regState
+                state = regState,
+                username = regUsername
             )
             val newId = repository.insertWorker(worker).toInt()
             loginWorker(newId)
@@ -366,6 +384,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun resetRegistrationForm() {
         regName = ""
+        regUsername = ""
         regPhone = ""
         regCategory = "Babysitting"
         regSkillLevel = "Basic"

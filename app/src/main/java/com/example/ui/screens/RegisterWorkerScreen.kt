@@ -316,6 +316,19 @@ fun RegisterWorkerScreen(
                                 Spacer(modifier = Modifier.height(12.dp))
 
                                 OutlinedTextField(
+                                    value = viewModel.regUsername,
+                                    onValueChange = { viewModel.regUsername = it.trim().lowercase() },
+                                    label = { Text("Username (for advertising)") },
+                                    leadingIcon = { Icon(Icons.Default.AlternateEmail, "Username Icon") },
+                                    placeholder = { Text("e.g. john_doe") },
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .testTag("reg_username_input"),
+                                    singleLine = true
+                                )
+                                Spacer(modifier = Modifier.height(12.dp))
+
+                                OutlinedTextField(
                                     value = localPhoneInput,
                                     onValueChange = { newValue ->
                                         if (newValue.all { it.isDigit() || it == ' ' || it == '-' }) {
@@ -641,7 +654,7 @@ fun RegisterWorkerScreen(
                         Spacer(modifier = Modifier.height(24.dp))
                         Button(
                             onClick = {
-                                if (viewModel.regName.isBlank() || viewModel.regPhone.isBlank() || viewModel.regLocation.isBlank() || viewModel.regState.isBlank()) {
+                                if (viewModel.regName.isBlank() || viewModel.regUsername.isBlank() || viewModel.regPhone.isBlank() || viewModel.regLocation.isBlank() || viewModel.regState.isBlank()) {
                                     Toast.makeText(context, "Please fill in all profile fields.", Toast.LENGTH_SHORT).show()
                                 } else if (viewModel.regCategory.isBlank()) {
                                     Toast.makeText(context, "Please select at least one Trade Category.", Toast.LENGTH_SHORT).show()

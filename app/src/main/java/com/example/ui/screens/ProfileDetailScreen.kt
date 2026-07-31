@@ -212,6 +212,16 @@ fun ProfileDetailScreen(
                             }
                         }
 
+                        if (currentWorker.username.isNotEmpty()) {
+                            Text(
+                                text = "@${currentWorker.username}",
+                                fontWeight = FontWeight.Bold,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.secondary,
+                                modifier = Modifier.padding(top = 2.dp)
+                            )
+                        }
+
                         Text(
                             text = currentWorker.category.uppercase(),
                             fontWeight = FontWeight.Black,

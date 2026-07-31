@@ -75,6 +75,8 @@ import com.example.ui.viewmodel.Screen
 fun MainScreen(viewModel: MainViewModel) {
     var showClientNameDialog by remember { mutableStateOf(false) }
     var tempClientName by remember { mutableStateOf(viewModel.activeClientName) }
+    var tempClientUsername by remember { mutableStateOf(viewModel.activeClientUsername) }
+    var tempClientPhone by remember { mutableStateOf(viewModel.activeClientPhone) }
 
     // Intercept back actions
     BackHandler(enabled = viewModel.currentScreen != Screen.Landing) {
@@ -137,6 +139,8 @@ fun MainScreen(viewModel: MainViewModel) {
                             IconButton(
                                 onClick = {
                                     tempClientName = viewModel.activeClientName
+                                    tempClientUsername = viewModel.activeClientUsername
+                                    tempClientPhone = viewModel.activeClientPhone
                                     showClientNameDialog = true
                                 },
                                 modifier = Modifier.testTag("switch_client_dialog_button")
@@ -332,22 +336,39 @@ fun MainScreen(viewModel: MainViewModel) {
     if (showClientNameDialog) {
         AlertDialog(
             onDismissRequest = { showClientNameDialog = false },
-            title = { Text("Active Client Persona", fontWeight = FontWeight.Bold) },
+            title = { Text("Active Client Profile", fontWeight = FontWeight.Bold) },
             text = {
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "Change your client testing profile. This allows you to simulate separate conversations and view custom reviews left for you under this name.",
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 12.dp)
+                        text = "Customize your client profile settings for live testing. This enables distinct private message histories and custom reviews.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     OutlinedTextField(
                         value = tempClientName,
                         onValueChange = { tempClientName = it },
-                        label = { Text("Client User Tester Name") },
+                        label = { Text("Full Name") },
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("client_persona_name_input"),
+                        singleLine = true
+                    )
+                    OutlinedTextField(
+                        value = tempClientUsername,
+                        onValueChange = { tempClientUsername = it.trim().lowercase() },
+                        label = { Text("Username") },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("client_persona_username_input"),
+                        singleLine = true
+                    )
+                    OutlinedTextField(
+                        value = tempClientPhone,
+                        onValueChange = { tempClientPhone = it },
+                        label = { Text("Phone Number") },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("client_persona_phone_input"),
                         singleLine = true
                     )
                 }
@@ -355,14 +376,14 @@ fun MainScreen(viewModel: MainViewModel) {
             confirmButton = {
                 Button(
                     onClick = {
-                        if (tempClientName.isNotBlank()) {
-                            viewModel.updateClientName(tempClientName)
+                        if (tempClientName.isNotBlank() && tempClientUsername.isNotBlank() && tempClientPhone.isNotBlank()) {
+                            viewModel.registerClient(tempClientName, tempClientUsername, tempClientPhone)
                         }
                         showClientNameDialog = false
                     },
                     modifier = Modifier.testTag("confirm_client_persona_button")
                 ) {
-                    Text("Save Active Name")
+                    Text("Save Active Profile")
                 }
             },
             dismissButton = {
